@@ -25,13 +25,14 @@ for the media apis and push notifications to fully work, there are two cloudflar
 it's a markdown editor combined with a massive media tracker.
 
 - **notes & to-do lists**: standard markdown works. if you write `- [ ] task`, it becomes an interactive checklist. checked items move to the bottom automatically while keeping your indentation intact. tag tasks with `(A)`, `(B)`, or `(C)` to prioritize them.
-- **today & up next workflows**: tasks in a note tagged "up next" with a date of "today" automatically sync into your daily "today" note. it keeps your daily focus sharp while keeping your long-term backlog organized.
+- **today & up next workflows**: tasks in a note tagged "up next" with a date of "today" automatically sync into your daily "today" note.
 - **quick add**: use the global quick add shortcut to instantly jot down a new task, note, or search for a movie/game to add to your backlog.
 - **fuzzy finding**: there's a powerful fuzzy search for literally everything. you can quickly jump between notes, media, or settings without needing your mouse.
-- **notifications & reminders**: the app hooks into web push notifications via a background cloudflare cron job. it sends you daily reminders for tasks on your "today" list so nothing slips through the cracks.
+- **notifications & reminders**: the app hooks into web push notifications via a background cloudflare cron job. it sends you daily reminders for tasks on your "today" list.
 - **media tracking**: track movies, shows, games, books, or youtube videos. add them to your backlog ("up next" gallery) using the quick add menu.
 - **watching & episodes**: track your exact progress. update the current episode or chapter you are on directly from the interface.
-- **ratings & edits**: rate the things you've finished using custom emojis. there's an edits feed that acts as a log of all your media updates and notes changes over time.
+- **ratings**: rate the things you've finished using custom emojis.
+- **edits feed**: watch amvs and video edits pulled from youtube that relate to the media currently on your watchlist.
 - **custom covers**: don't like the default poster? you can use the custom picker to swap out the cover art for any piece of media in your library.
 - **favorite characters**: keep a dedicated list of your favorite characters from the media you consume.
 - **calendar & premieres**: a built-in calendar view that automatically highlights when your tracked tv shows have new episode premieres. 

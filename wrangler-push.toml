@@ -1,0 +1,19 @@
+name = "ledger-push"
+main = "push-worker/push-worker.js"
+compatibility_date = "2023-01-01"
+
+[observability]
+enabled = true
+
+# Cron triggers:
+#   9 AM ET = 1 PM UTC — tasks due today/tomorrow from Task List notes
+#   9 PM ET = 1 AM UTC — unchecked tasks remaining in Today note
+[triggers]
+crons = ["0 13 * * *", "0 1 * * *"]
+
+[vars]
+FIREBASE_PROJECT_ID = "YOUR_PROJECT_ID"
+
+# Secrets (set via: wrangler secret put FIREBASE_CLIENT_EMAIL, etc.)
+# FIREBASE_CLIENT_EMAIL = "..."
+# FIREBASE_PRIVATE_KEY = "..."

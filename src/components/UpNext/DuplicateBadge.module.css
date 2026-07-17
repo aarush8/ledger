@@ -1,0 +1,43 @@
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+}
+
+.badge:hover {
+    opacity: 0.65;
+}
+
+.badge.active {
+    opacity: 1;
+}
+
+.text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+}
+
+.active .text {
+    color: #7B5C9E;
+    font-weight: 600;
+}
+
+.dismiss {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+.active .dismiss {
+    color: #7B5C9E;
+}

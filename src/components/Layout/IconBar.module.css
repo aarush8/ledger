@@ -1,0 +1,287 @@
+.iconBar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 64px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 16px 0;
+    z-index: 100;
+    width: var(--sidebar-width, 64px);
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expanded .top, .expanded .nav, .expanded .desktopMoreMenuWrapper {
+    width: 100%;
+    align-items: stretch;
+}
+
+.expanded .iconBtn {
+    width: calc(100% - 16px);
+    margin: 0 8px;
+    justify-content: flex-start;
+    padding-left: 12px;
+}
+
+.navLabel {
+    margin-left: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.top {
+    margin-bottom: 16px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.iconBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: #5f6368;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+    text-decoration: none;
+}
+
+.iconBtn:hover {
+    background-color: #F2F3F4;
+    color: #202124;
+}
+
+.active {
+    background-color: #E8E0F0 !important;
+    color: #202124 !important;
+}
+
+.notifActive {
+    color: #34a853 !important;
+}
+
+/* Desktop sync indicator - sits just above the more menu */
+.desktopSync {
+    margin-top: auto;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+
+.expanded .syncFix {
+    padding-left: 12px !important;
+    gap: 0 !important;
+}
+
+.expanded .syncFix span:last-child {
+    margin-left: 12px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+/* Wrapper that pushes down to the bottom area */
+.desktopMoreMenuWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.moreMenu.desktopMoreMenu {
+    bottom: 0;
+    top: auto;
+    left: 100%;
+    right: auto;
+    margin-left: 8px;
+    margin-top: 0;
+}
+
+/* Overflow dropdown base styles */
+
+.hideOnMobile {
+    display: flex;
+}
+
+/* Mobile bottom row: holds sync indicator + more menu, hidden on desktop */
+.mobileBottomRow {
+    display: none;
+}
+
+.moreMenuWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.moreMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: var(--bg-color);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 200;
+    min-width: 180px;
+}
+
+.moreMenuItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.moreMenuItem:hover {
+    background-color: #F2F3F4;
+    color: #202124;
+}
+
+.moreMenuItem .menuIcon {
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.moreMenuItem .menuIcon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.menuDivider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    margin: 4px 8px;
+}
+
+.moreMenuBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 199;
+}
+
+.notifGranted {
+    color: #34a853 !important;
+}
+
+/* Mobile - TOP bar instead of bottom */
+@media (max-width: 768px) {
+    .iconBar {
+        top: 0;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: calc(48px + env(safe-area-inset-top, 0px));
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 2px;
+        padding: 0 8px;
+        padding-top: env(safe-area-inset-top, 0);
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        background-color: var(--sidebar-bg);
+        box-sizing: border-box;
+    }
+
+    .top {
+        display: none !important;
+    }
+
+    .nav {
+        flex-direction: row;
+        gap: 2px;
+        flex-shrink: 0;
+        margin-right: auto; /* Pushes the overflow row to the right */
+    }
+
+    .navLabel {
+        display: none !important;
+    }
+
+    /* Desktop-only elements hidden on mobile */
+    .desktopMoreMenuWrapper {
+        display: none;
+    }
+
+    .desktopSync {
+        display: none;
+    }
+
+    .iconBtn {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+        flex-shrink: 0;
+        border-radius: 10px;
+    }
+
+    .hideOnMobile {
+        display: none !important;
+    }
+
+    /* Mobile bottom row becomes the right-side group in the top bar */
+    .mobileBottomRow {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    /* Mobile sync sits to left of more menu button */
+    .mobileSync {
+        flex-shrink: 0;
+    }
+
+    .moreMenuWrapper {
+        flex-shrink: 0;
+    }
+
+    /* Mobile more menu opens upward from top-right corner */
+    .moreMenu {
+        top: 100%;
+        right: 0;
+        left: auto;
+        margin-top: 4px;
+    }
+}

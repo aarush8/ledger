@@ -1,0 +1,310 @@
+/* ============================================================
+   FavoriteCharacters — page layout & controls
+   ============================================================ */
+
+.page {
+    padding: 28px 24px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+
+.header {
+    margin-bottom: 28px;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.titleIcon {
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    margin: 0;
+    padding-left: 32px;
+}
+
+/* ── Search area ──────────────────────────────────────────── */
+
+.searchArea {
+    position: relative;
+    max-width: 520px;
+    margin-bottom: 36px;
+    z-index: 200;
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--note-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0 14px;
+    height: 46px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox:focus-within {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.12);
+}
+
+.searchIcon {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.searchInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    outline: none;
+}
+
+.searchInput::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.clearBtn {
+    background: none;
+    border: none;
+    padding: 4px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+}
+
+.clearBtn:hover {
+    color: var(--text-primary);
+}
+
+/* ── Suggestions dropdown ─────────────────────────────────── */
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--header-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+    z-index: 300;
+    animation: dropIn 0.18s ease;
+}
+
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownMsg {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.suggestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.suggestion:last-child {
+    border-bottom: none;
+}
+
+.suggestion:hover {
+    background: var(--hover-bg);
+}
+
+.suggestionImg {
+    width: 40px;
+    height: 52px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: var(--hover-bg);
+}
+
+.suggestionImgPlaceholder {
+    width: 40px;
+    height: 52px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #3b1f6b, #7c3aed);
+    opacity: 0.4;
+}
+
+.suggestionText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.suggestionName {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestionMedia {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestionAdd {
+    color: var(--accent-color);
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    text-align: center;
+    gap: 12px;
+}
+
+.emptyIcon {
+    font-size: 3rem;
+    opacity: 0.2;
+}
+
+.emptyTitle {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.emptySubtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 340px;
+    line-height: 1.6;
+}
+
+/* ── Card grid ────────────────────────────────────────────── */
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 20px;
+    padding-bottom: 8px;
+}
+
+.cardWrapper {
+    position: relative;
+    transition: transform 0.18s ease;
+}
+
+.cardWrapper.dropTarget {
+    /* Gap placeholder to show where the card will drop */
+    box-shadow: -3px 0 0 2px var(--accent-color);
+    border-radius: 2px;
+}
+
+/* ── Skeleton loaders ─────────────────────────────────────── */
+
+.skeletonCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.skeletonImg {
+    width: 160px;
+    height: 240px;
+    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        var(--hover-bg) 0%,
+        rgba(0,0,0,0.04) 40%,
+        var(--hover-bg) 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmerBase 1.6s infinite linear;
+}
+
+.skeletonName {
+    width: 100px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--hover-bg);
+    animation: shimmerBase 1.6s infinite linear;
+    background-size: 200% 100%;
+}
+
+@keyframes shimmerBase {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .page {
+        padding: 20px 16px 80px;
+    }
+
+    .title {
+        font-size: 1.35rem;
+    }
+
+    .grid {
+        gap: 20px 14px;
+    }
+}

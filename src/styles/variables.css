@@ -1,0 +1,58 @@
+:root {
+    /* =========================================
+       🎨 MASTER COLOR PALETTE — Warm Linen
+       ========================================= */
+    --theme-bg-base: #F0EBE1;
+    /* Warm linen — like Bear app */
+    --theme-bg-surface: #FAF7F2;
+    /* Warm white — not yellow, not rosy */
+    --theme-text-main: #2C2016;
+    /* Deep warm brown-black */
+    --theme-text-muted: #8C7B68;
+    /* Warm taupe */
+    --theme-border: #E0D9CE;
+    /* Warm tan divider */
+    --theme-accent: #7C5CBF;
+    /* Warmer purple — more red in it */
+
+    /* =========================================
+       ⚙️ APP VARIABLES
+       ========================================= */
+    --bg-color: var(--theme-bg-base);
+    --header-bg: var(--theme-bg-surface);
+    --sidebar-bg: var(--theme-bg-surface);
+    --note-bg: var(--theme-bg-surface);
+
+    --hover-bg: rgba(44, 32, 22, 0.06);
+    --input-bg: var(--theme-bg-surface);
+    --modal-overlay: rgba(20, 12, 5, 0.5);
+    --sidebar-active-bg: rgba(124, 92, 191, 0.1);
+    --sidebar-active-text: var(--theme-accent);
+
+    --text-primary: var(--theme-text-main);
+    --text-secondary: var(--theme-text-muted);
+    --border-color: var(--theme-border);
+    --note-border: var(--theme-border);
+    --accent-color: var(--theme-accent);
+
+    --font-body: 'Nunito', sans-serif;
+    --font-heading: 'Lora', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Note Color Tags — each one warm-tinted with amber undertone */
+    --note-red: #FAF3F1;
+    --note-orange: #FAF2EC;
+    --note-yellow: #FAF5E8;
+    --note-green: #F1F5EF;
+    --note-teal: #EEF5F4;
+    --note-blue: #EEF3F8;
+    --note-dark-blue: #EEF0F8;
+    --note-purple: #F4F0F8;
+    --note-pink: #F8F0F5;
+    --note-brown: #F5EFE8;
+    --note-gray: #F2EFE9;
+
+    --z-header: 1000;
+    --z-sidebar: 900;
+    --z-modal: 2000;
+}

@@ -1,0 +1,452 @@
+.fabContainer {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.refreshFab {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.refreshFab:hover {
+    transform: scale(1.05);
+    color: var(--text-primary);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.refreshFab:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.refreshFab.refreshing .fabIcon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #7B5C9E;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(123, 92, 158, 0.3), 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(123, 92, 158, 0.4), 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+.fabIcon {
+    transition: transform 0.3s ease;
+}
+
+.fabOpen .fabIcon {
+    transform: rotate(45deg);
+}
+
+/* Backdrop */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1400;
+    opacity: 0;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Bottom Sheet */
+.sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-color, #ffffff);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 1500;
+    transform: translateY(100%);
+    animation: slideUp 0.3s ease forwards;
+    /* Constrain to the visible viewport minus some top padding */
+    max-height: 85dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.sheetHandle {
+    width: 40px;
+    height: 4px;
+    background: var(--text-secondary, #9aa0a6);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+}
+
+/* Type Tabs */
+.typeTabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.typeTab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color, #e0e0e0);
+    background: transparent;
+    color: var(--text-secondary, #9aa0a6);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.typeTab:hover {
+    border-color: #7B5C9E;
+    color: var(--text-primary, #202124);
+}
+
+.typeTabActive {
+    background: #7B5C9E;
+    border-color: #7B5C9E;
+    color: white;
+}
+
+/* Input Row */
+.inputRow {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.taskInput {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color, #e0e0e0);
+    border-radius: 12px;
+    font-size: 16px;
+    background: var(--input-bg, #f5f5f5);
+    color: var(--text-primary, #202124);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.taskInput:focus {
+    border-color: #7B5C9E;
+}
+
+.taskInput::placeholder {
+    color: var(--text-secondary, #9aa0a6);
+}
+
+/* Section Labels */
+.sectionLabel {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary, #9aa0a6);
+    margin-bottom: 10px;
+}
+
+/* Category Chips */
+.categoryChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.categoryChip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--border-color, #e0e0e0);
+    background: transparent;
+    color: var(--text-primary, #202124);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.categoryChip:hover {
+    border-color: #7B5C9E;
+}
+
+.categoryChipSelected {
+    background: #7B5C9E;
+    border-color: #7B5C9E;
+    color: white;
+}
+
+/* Priority Selector */
+.prioritySelector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.priorityBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color, #e0e0e0);
+    background: transparent;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.priorityBtn:hover {
+    transform: scale(1.05);
+}
+
+.priorityA {
+    color: #c62828;
+    border-color: #c62828;
+}
+
+.priorityA.prioritySelected {
+    background: #c62828;
+    color: white;
+}
+
+.priorityB {
+    color: #ef6c00;
+    border-color: #ef6c00;
+}
+
+.priorityB.prioritySelected {
+    background: #ef6c00;
+    color: white;
+}
+
+.priorityC {
+    color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.priorityC.prioritySelected {
+    background: #2e7d32;
+    color: white;
+}
+
+.priorityNone {
+    color: var(--text-secondary, #9aa0a6);
+}
+
+.priorityNone.prioritySelected {
+    background: var(--text-secondary, #9aa0a6);
+    color: white;
+}
+
+/* Add Button */
+.addBtn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #7B5C9E;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.addBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(123, 92, 158, 0.25);
+}
+
+.addBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* No Task Note Warning */
+.noTaskNote {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary, #9aa0a6);
+}
+
+.noTaskNote p {
+    margin-bottom: 8px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .fabContainer {
+        bottom: 32px;
+        right: 32px;
+    }
+
+    .fab {
+        width: 52px;
+        height: 52px;
+    }
+
+    .sheet {
+        padding: 12px 16px stretch;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-height: 90dvh;
+    }
+
+    .typeTab {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .taskInput {
+        padding: 10px 14px;
+        font-size: 16px;
+    }
+
+    .addBtn {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .categoryChip {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .priorityBtn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 360px) {
+    .typeTab {
+        padding: 8px;
+    }
+    .typeTab span:last-child {
+        display: none;
+    }
+    .typeTab span:first-child {
+        font-size: 16px;
+    }
+}
+
+/* Desktop — floating card instead of bottom sheet */
+@media (min-width: 481px) {
+    .backdrop {
+        background: rgba(0, 0, 0, 0.25);
+    }
+
+    .sheet {
+        /* Override bottom sheet positioning */
+        position: fixed;
+        left: auto;
+        right: 24px;
+        bottom: 92px;
+        width: 400px;
+        max-height: 70vh;
+        border-radius: 16px;
+        padding: 20px 24px 20px 24px;
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.15),
+            0 4px 12px rgba(0, 0, 0, 0.08);
+        /* Override mobile keyboard padding — not needed on desktop */
+        padding-bottom: 20px;
+        /* Float-in animation instead of slide-up */
+        transform: scale(0.9) translateY(10px);
+        opacity: 0;
+        animation: floatIn 0.2s ease forwards;
+    }
+
+    .sheetHandle {
+        display: none;
+    }
+
+    .typeTabs {
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+    }
+
+    .inputRow {
+        margin-bottom: 16px;
+    }
+
+    .categoryChips {
+        margin-bottom: 16px;
+    }
+
+    .prioritySelector {
+        margin-bottom: 18px;
+    }
+
+    .addBtn {
+        padding: 12px;
+    }
+
+    @keyframes floatIn {
+        to {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    }
+}

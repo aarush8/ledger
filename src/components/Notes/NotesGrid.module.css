@@ -1,0 +1,79 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.sectionTitle {
+    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 24px 8px 12px;
+    padding-left: 16px;
+    letter-spacing: 1.5px;
+}
+
+/* Masonry layout using CSS columns */
+.grid {
+    column-count: 4;
+    column-gap: 16px;
+    padding: 0 16px;
+}
+
+.sortableItem {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    touch-action: none;
+    cursor: grab;
+}
+
+.gridItem {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+.sortableItem:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.3;
+}
+
+.dragOverlay {
+    cursor: grabbing;
+    opacity: 0.95;
+}
+
+.emptyState {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 100px;
+    font-size: 1.2rem;
+}
+
+/* Responsive columns */
+@media (max-width: 1200px) {
+    .grid {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 900px) {
+    .grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        column-count: 1;
+        padding: 0 12px;
+    }
+
+    .sortableItem {
+        margin-bottom: 12px;
+    }
+}

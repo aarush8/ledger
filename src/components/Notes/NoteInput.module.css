@@ -1,0 +1,234 @@
+.container {
+    max-width: 600px;
+    margin: 32px auto 48px auto;
+    background-color: var(--note-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+    position: relative;
+}
+
+.container:focus-within {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.collapsed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: text;
+    gap: 24px;
+}
+
+.placeholderParams {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: text;
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.expanded {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.titleInput {
+    flex: 1;
+    font-size: 18px;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--text-primary);
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+}
+
+.contentInput {
+    width: 100%;
+    min-height: 46px;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: none;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tools {
+    display: flex;
+    gap: 8px;
+}
+
+.iconBtn {
+    padding: 8px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 20px;
+}
+
+.iconBtn:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.closeBtn {
+    font-weight: 500;
+    padding: 8px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.closeBtn:hover {
+    background-color: var(--hover-bg);
+}
+
+.colorPickerWrapper {
+    position: relative;
+}
+
+.colorPicker {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 8px;
+    background-color: var(--bg-color);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.colorBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    padding: 0;
+    color: #5f6368;
+}
+
+.colorBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.colorSelected {
+    box-shadow: 0 0 0 2px #1a73e8 !important;
+}
+
+.formatMenuWrapper {
+    position: relative;
+}
+
+/* Format Menu Styling (kept) */
+.formatMenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--bg-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 200px;
+    z-index: 1000;
+    margin-top: 12px;
+}
+
+.formatMenu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #f5f5f5;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #444;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.formatMenu button:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.formatMenu button:active {
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        max-width: calc(100% - 24px);
+        margin: 8px 12px 64px 12px;
+        box-sizing: border-box;
+    }
+
+    .collapsed {
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .actions {
+        gap: 8px;
+        padding-right: 4px;
+    }
+
+    .iconBtn {
+        padding: 6px;
+        font-size: 18px;
+    }
+
+    .placeholderParams {
+        font-size: 14px;
+    }
+}

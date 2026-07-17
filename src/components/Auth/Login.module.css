@@ -1,0 +1,128 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf0 100%);
+    padding: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 3rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 12px 48px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+}
+
+.card h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0 0 2rem 0;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background-color: #fafafa;
+    color: #202124;
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 2px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #202124;
+    background-color: #ffffff;
+}
+
+.input::placeholder {
+    letter-spacing: normal;
+    color: #9aa0a6;
+}
+
+.button {
+    background-color: #202124;
+    color: #ffffff;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.button:hover:not(:disabled) {
+    background-color: #000000;
+    transform: translateY(-1px);
+}
+
+.button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #d93025;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.subtitle {
+    color: #5f6368;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #9aa0a6;
+    margin-top: 1.5rem;
+}
+
+.hint a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.hint a:hover {
+    text-decoration: underline;
+}.toggleButton {
+    background: none;
+    border: none;
+    color: #1a73e8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: color 0.2s;
+}
+
+.toggleButton:hover:not(:disabled) {
+    color: #1557b0;
+    text-decoration: underline;
+}
+
+.toggleButton:disabled {
+    color: #9aa0a6;
+    cursor: not-allowed;
+}

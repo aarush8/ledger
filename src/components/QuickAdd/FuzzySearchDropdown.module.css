@@ -1,0 +1,159 @@
+/* Dropdown container — light theme */
+.dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 6px;
+    background: var(--bg-color, #ffffff);
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    z-index: 100;
+    animation: dropdownIn 0.15s ease-out;
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Results list */
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    max-height: 280px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+
+.list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 2px;
+}
+
+/* Individual result item */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+    /* Larger touch target for mobile */
+    min-height: 48px;
+}
+
+.item:hover,
+.itemActive {
+    background: rgba(124, 77, 255, 0.08);
+}
+
+/* Thumbnail */
+.thumb {
+    width: 36px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--input-bg, #f5f5f5);
+}
+
+/* Text metadata */
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary, #202124);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sub {
+    font-size: 12px;
+    color: var(--text-secondary, #5f6368);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.typeBadge {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-right: 4px;
+}
+
+/* Loading state */
+.loadingRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 16px;
+    color: var(--text-secondary, #5f6368);
+    font-size: 13px;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(124, 77, 255, 0.2);
+    border-top-color: #7B5C9E;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty state */
+.empty {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-secondary, #5f6368);
+    font-size: 13px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .title {
+        font-size: 15px;
+    }
+
+    .sub {
+        font-size: 13px;
+    }
+}

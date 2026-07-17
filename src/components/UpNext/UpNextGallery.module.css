@@ -1,0 +1,376 @@
+.container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Toolbar (Filters & Sort) */
+.toolbarStack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.toolbar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .toolbar {
+        gap: 8px;
+        /* Tighter gap on mobile */
+    }
+
+    .sortToggle button {
+        padding: 0;
+        width: 48px;
+        justify-content: center;
+    }
+
+    .sortLabel {
+        display: none;
+    }
+
+    .searchBox {
+        padding: 10px 12px;
+    }
+}
+
+.filterBar,
+.ratingFilterBar {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    background: var(--note-bg, #fff);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+}
+
+.filterBar::-webkit-scrollbar,
+.ratingFilterBar::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+.filterChip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filterChip span {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.filterChip:hover {
+    color: var(--text-primary);
+}
+
+.filterActive {
+    border-bottom: 2px solid #7B5C9E;
+    color: #7B5C9E;
+}
+
+.filterActive:hover {
+    color: #7B5C9E;
+}
+
+
+/* Sort Toggle */
+.sortToggle {
+    flex-shrink: 0;
+    display: flex;
+}
+
+.sortToggle button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 24px;
+    height: 100%;
+    background: var(--note-bg, #fff);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.sortToggle button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--note-bg, #fff);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    color: var(--text-secondary);
+}
+
+.searchBox:focus-within {
+    color: var(--text-primary);
+    box-shadow: 0 0 0 2px rgba(123, 92, 158, 0.18), 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.searchBox input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.searchBox input::placeholder {
+    color: var(--text-secondary);
+}
+
+.clearSearch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.clearSearch:hover {
+    background: rgba(123, 92, 158, 0.1);
+    color: var(--text-primary);
+}
+
+
+/* Category sections */
+.category {
+    margin-bottom: 48px;
+}
+
+/* Pick For Me row */
+.pickForMeRow {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.categoryIcon {
+    font-size: 1.75rem;
+    display: flex;
+    align-items: center;
+    color: #7B5C9E;
+}
+
+.categoryCount {
+    background: rgba(123, 92, 158, 0.1);
+    color: #7B5C9E;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-left: auto;
+}
+
+/* Media grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* Empty state */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+}
+
+.emptyIcon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty h2 {
+    font-size: 1.5rem;
+    margin: 0 0 8px 0;
+    color: var(--text-primary);
+}
+
+.empty p {
+    margin: 0;
+    max-width: 300px;
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    color: var(--text-secondary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error state */
+.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    color: #c62828;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Per-category loading state */
+.categoryLoading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    color: var(--text-secondary);
+}
+
+.categoryLoading .spinner {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 0;
+}
+
+/* Drag and Drop Sorting Styles */
+.customSortGrid {
+    position: relative;
+}
+
+.dragWrapper {
+    position: relative;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease;
+    border-radius: 12px;
+}
+
+.dragWrapper:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.6;
+    transform: scale(0.95);
+    z-index: 10;
+}
+
+.dragOver {
+    transform: translateY(4px);
+    box-shadow: 0 -4px 0 0 var(--accent-color);
+}
+
+.dragHandle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 5;
+    pointer-events: none;
+    /* Let the wrapper handle the drag event */
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.dragWrapper:hover .dragHandle {
+    opacity: 1;
+}

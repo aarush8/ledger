@@ -1,0 +1,9 @@
+name = "igdb-proxy"
+main = "cloudflare-worker/igdb-proxy.js"
+compatibility_date = "2023-01-01"
+
+[observability]
+enabled = true
+
+[vars]
+# TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET will be injected by the GitHub Actions deployment script
